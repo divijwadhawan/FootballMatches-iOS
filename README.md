@@ -1,219 +1,36 @@
-# ⚽ Football Matches iOS App
+# Football Matches for iOS
 
-A **beautiful and colorful** iOS app built with SwiftUI that displays upcoming football matches using a FastAPI backend deployed on Render.com. The app features team colors, country flags, and a modern, vibrant design.
+A SwiftUI app that requests upcoming football matches from an external REST API and displays match cards and details.
 
-## 🎨 Features
+**Status:** implemented mobile client prototype. Backend source is not included; the configured service's current availability is unverified.
 
-- **🌈 Vibrant Design**: Beautiful team colors and gradients throughout the app
-- **🏴‍☠️ Country Flags**: Real country flags displayed for each team and competition
-- **⚽ Team Branding**: Authentic team colors for major football clubs
-- **📱 Modern iOS Design**: Built with SwiftUI for a native iOS experience
-- **🔄 Real-time Updates**: Pull-to-refresh functionality
-- **📊 Status Tracking**: Visual status indicators with color-coded badges
-- **🎯 Detailed Views**: Comprehensive match information with enhanced UI
-- **📱 Responsive Design**: Optimized for all iOS devices
+## Demo
+See [demo steps](docs/demo.md). Preview mock data is defined in `APIService.swift`; it is not a complete offline runtime mode.
 
-## 🎨 Visual Enhancements
+## Implemented features
+- Match list and detail views.
+- Team/competition color metadata and country flags.
+- Loading, error and empty states; refresh support.
 
-### Team Colors & Branding
-- **Manchester United**: Red and Gold
-- **Liverpool**: Red and White  
-- **Arsenal**: Red and White
-- **Chelsea**: Blue and White
-- **Barcelona**: Red and Gold
-- **Real Madrid**: White and Gold
-- **Bayern Munich**: Red and White
-- **Borussia Dortmund**: Yellow and Black
-- **Juventus**: Black and White
-- **PSG**: Blue and Gold
-- And many more!
+## Architecture and stack
+SwiftUI views → APIService/Combine → URLSession → external JSON API.
+Source is organized into `Config/`, `Models/`, `Services/` and `Views/`.
 
-### Country Flags
-- 🇪🇸 Spain (La Liga)
-- 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England (Premier League)
-- 🇩🇪 Germany (Bundesliga)
-- 🇮🇹 Italy (Serie A)
-- 🇫🇷 France (Ligue 1)
-- 🇳🇱 Netherlands (Eredivisie)
+## Quick start
+1. Open `FootballMatches.xcodeproj` in Xcode.
+2. Configure signing and select a supported simulator or device.
+3. Set `apiBaseURL` in `FootballMatches/Config/AppConfig.swift` to a compatible backend.
+4. Build and run. The client requests `GET /matches/`.
 
-### Competition Colors
-- **Premier League**: Red gradient
-- **La Liga**: Gold gradient
-- **Bundesliga**: Red gradient
-- **Serie A**: Red gradient
-- **Ligue 1**: Blue gradient
-- **Champions League**: Gold gradient
+See [setup and API contract](docs/setup.md).
 
-## 📱 Screenshots
+## Project scope and attribution
+This repository demonstrates a native sports-data client and API integration. It does not contain the server or provide a live-score feed.
 
-The app includes:
-- **🎨 Colorful Match Cards**: Each card features team colors, country flags, and competition branding
-- **🏆 Enhanced Detail View**: Comprehensive match information with team colors and flags
-- **⚡ Smooth Animations**: Beautiful loading states and transitions
-- **🔄 Pull-to-Refresh**: Easy data refresh with visual feedback
-- **❌ Error Handling**: User-friendly error messages with retry options
-- **📭 Empty States**: Helpful messages when no matches are available
+## Validation and limitations
+Test targets are included; no Xcode build or simulator tests were executed during this restructuring. Live scores, favorites, notifications and search are planned features, not claims of current behavior. No accessibility or performance audit is claimed.
 
-## 🚀 Setup Instructions
+## Documentation and license
+[Architecture](docs/architecture.md) · [Setup](docs/setup.md) · [Demo](docs/demo.md)
 
-### 1. Prerequisites
-
-- Xcode 14.0 or later
-- iOS 16.0 or later
-- Your FastAPI backend deployed on Render.com
-
-### 2. Configuration
-
-1. Open `FootballMatches/Config/AppConfig.swift`
-2. Replace the `apiBaseURL` with your actual Render.com URL:
-   ```swift
-   static let apiBaseURL = "https://your-actual-app.onrender.com"
-   ```
-
-### 3. API Requirements
-
-Your FastAPI backend should have an endpoint that returns match data in the following format:
-
-**Endpoint**: `GET /matches/`
-
-**Response Format**:
-```json
-[
-  {
-    "match_id": 1,
-    "home_team": "Manchester United",
-    "away_team": "Liverpool",
-    "match_date": "2025-11-20",
-    "time": "20:00",
-    "competition": "Premier League",
-    "venue": "Old Trafford",
-    "match_status": "Scheduled",
-    "home_score": null,
-    "away_score": null,
-    "stadium": "Old Trafford",
-    "city": "Manchester",
-    "country": "England",
-    "referee": "Michael Oliver",
-    "season": "2024/2025",
-    "attendance": 75000
-  }
-]
-```
-
-### 4. Build and Run
-
-1. Open `FootballMatches.xcodeproj` in Xcode
-2. Select your target device or simulator
-3. Press `Cmd + R` to build and run the app
-
-## 🏗️ Project Structure
-
-```
-FootballMatches/
-├── FootballMatchesApp.swift          # App entry point
-├── ContentView.swift                 # Main content view
-├── Config/
-│   └── AppConfig.swift              # App configuration
-├── Models/
-│   ├── Match.swift                  # Data models
-│   └── TeamColors.swift             # Team colors and flags
-├── Services/
-│   └── APIService.swift             # API service
-└── Views/
-    ├── MatchCardView.swift          # Colorful match cards
-    └── MatchDetailView.swift        # Enhanced detail view
-```
-
-## 🎨 Key Design Components
-
-### Team Colors System (`Models/TeamColors.swift`)
-- **TeamInfo**: Team colors, country, and branding information
-- **TeamColors**: Database of team colors for major clubs
-- **CountryFlags**: Country flag emojis for visual appeal
-- **CompetitionColors**: Competition-specific color schemes
-
-### Enhanced UI Components
-- **MatchCardView**: Beautiful cards with team colors and gradients
-- **MatchDetailView**: Comprehensive match information with enhanced design
-- **TeamLogoView**: Team logos with authentic colors and country flags
-- **StatusBadge**: Color-coded status indicators with gradients
-
-## 🎯 Features
-
-### Match Cards
-- Team colors and gradients
-- Country flags
-- Competition branding
-- Status indicators
-- Venue information
-- Date and time display
-
-### Detail View
-- Enhanced team logos with colors
-- Country flags
-- Match statistics
-- Score display (when available)
-- Referee information
-- Attendance data
-- Season information
-
-### Visual Enhancements
-- Gradient backgrounds
-- Shadow effects
-- Rounded corners
-- Color-coded status badges
-- Animated loading states
-- Smooth transitions
-
-## 🔧 Customization
-
-### Adding New Teams
-Update `TeamColors.swift` to add new teams:
-```swift
-"New Team": TeamInfo(
-    name: "New Team",
-    primaryColor: Color(red: 0.8, green: 0.1, blue: 0.1),
-    secondaryColor: Color.white,
-    country: "Country",
-    countryCode: "CC",
-    logo: nil
-)
-```
-
-### Adding New Countries
-Add country flags to the `CountryFlags` struct:
-```swift
-"CC": "🇨🇨"
-```
-
-### Customizing Colors
-Modify competition colors in `CompetitionColors`:
-```swift
-"New League": Color(red: 0.1, green: 0.8, blue: 0.1)
-```
-
-## 🎨 Design Philosophy
-
-The app follows modern iOS design principles with:
-- **Color Psychology**: Team colors create emotional connections
-- **Visual Hierarchy**: Clear information organization
-- **Accessibility**: High contrast and readable text
-- **Consistency**: Unified design language throughout
-- **Performance**: Smooth animations and transitions
-
-## 🚀 Future Enhancements
-
-- **Live Scores**: Real-time score updates
-- **Push Notifications**: Match reminders
-- **Favorites**: Save favorite teams
-- **Search & Filter**: Find specific matches
-- **Team Statistics**: Historical data
-- **Social Features**: Share match results
-
-## 📄 License
-
-This project is open source and available under the MIT License.
-
----
-
-**⚽ Enjoy your colorful football experience!** 🎨 
+The previous README claimed MIT licensing, but no licence file is present. A licence decision and file are needed before describing the project as MIT licensed.

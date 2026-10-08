@@ -111,3 +111,6 @@ iOSInjectionProject/
 # Backup files
 *.backup
 *.bak 
+# Local Xcode workspace preferences
+xcuserdata/
+*.xcuserstate
